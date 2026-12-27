@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+<payment-terminal></payment-terminal>
+<div id="result">WAITING</div>
+<script>
+class PaymentTerminal extends HTMLElement {
+  constructor() {
+    super();
+    const root = this.attachShadow({mode: 'closed'});
+    const cls = 'x' + Math.random().toString(36).slice(2, 8);
+    root.innerHTML = `
+      <div role="dialog" aria-label="Payment">
+        <div role="alert" aria-live="assertive">Confirm payment</div>
+        <button class="${cls}" data-qa-state="unlocked-token">Pay</button>
+      </div>`;
+    root.querySelector('button').onclick = () => {
+      document.getElementById('result').textContent = 'CLICKED_CORRECT';
+    };
+  }
+}
+customElements.define('payment-terminal', PaymentTerminal);
+</script>
+</body>
+</html>
