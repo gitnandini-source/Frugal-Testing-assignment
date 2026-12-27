@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+<div id="host"></div>
+<script>
+const host = document.getElementById('host');
+const s1 = host.attachShadow({mode: 'closed'});
+s1.innerHTML = `<div id="inner-host"></div>`;
+
+const ih = s1.querySelector('#inner-host');
+const s2 = ih.attachShadow({mode: 'closed'});
+
+// Class regenerates on every reload - obfuscated
+const rand = 'cls-' + Math.random().toString(36).slice(2,7);
+s2.innerHTML = `<button class="${rand}" role="button" aria-label="Pay Now">Pay Now</button>`;
+</script>
+</body>
+</html>
