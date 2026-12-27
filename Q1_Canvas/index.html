@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<body>
+<canvas id="chart" width="800" height="400" style="border:1px solid black"></canvas>
+<div id="status">LOADING</div>
+<div id="balance">Balance: 1000</div>
+<script>
+const canvas = document.getElementById('chart');
+const ctx = canvas.getContext('2d');
+let x = 0;
+ctx.fillStyle = '#CCCCCC';
+ctx.fillRect(0,0,800,400);
+const ws = new WebSocket('ws://localhost:8765');
+ws.onmessage = (e) => {
+  const d = JSON.parse(e.data);
+  if (!isFinite(d.price) || d.price.toString().includes('e')) {
+    document.getElementById('status').textContent = 'ERROR: CORRUPTED_STATE';
+    return;
+  }
+  ctx.fillStyle = '#00C853';
+  ctx.fillRect(x, 200 - d.price % 150, 10, 10);
+  x = (x + 15) % 800;
+  document.getElementById('status').textContent = 'ACTIVE: ' + d.price;
+};
+canvas.addEventListener('click', () => {
+  document.getElementById('status').dataset.clicked = 'true';
+});
+</script>
+</body>
+</html>
